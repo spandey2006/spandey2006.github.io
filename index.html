@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subegya Pandey | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #f5dce5;
+    --rose: #a3637d;
+    --dark: #382c33;
+    --cream: #fffaf7;
+    --muted: #796a72;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.8;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(255,250,247,0.96);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #eadce2;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--rose);
+    font-weight: 700;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--rose);
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 8%;
+    background: radial-gradient(circle at 85% 20%, #eed6e5, transparent 45%),
+                linear-gradient(135deg, #fffaf7, #f8e7ed);
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: appear 1s ease;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--rose);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 1.1;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+h1 span {
+    color: var(--rose);
+}
+
+.hero h3 {
+    font-weight: 500;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 26px;
+    background: var(--rose);
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.button:hover {
+    transform: translateY(-4px);
+    background: #854b64;
+}
+
+.outline {
+    background: transparent;
+    border: 1px solid var(--rose);
+    color: var(--rose);
+}
+
+.outline:hover {
+    background: var(--pink);
+    color: var(--dark);
+}
+
+section {
+    padding: 85px 8%;
+    scroll-margin-top: 100px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-number {
+    color: var(--rose);
+    letter-spacing: 3px;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 500;
+    margin: 10px 0 30px;
+}
+
+.about-text {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 850px;
+}
+
+.soft-section {
+    background: #f9edf2;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #efdee5;
+    padding: 30px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(100,60,80,0.08);
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card-label {
+    font-size: 12px;
+    color: var(--rose);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.project {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border: 1px solid #eadce2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.project-art {
+    background: linear-gradient(135deg, #f5d6e3, #e7ddf5);
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.pets {
+    font-size: 65px;
+    letter-spacing: 5px;
+}
+
+.project-art h3 {
+    font-family: 'Playfair Display', serif;
+    color: #89516b;
+    font-size: 42px;
+}
+
+.project-content {
+    padding: 40px;
+}
+
+.project-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.project-content p {
+    color: var(--muted);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.tag {
+    background: #f7e9ef;
+    color: #89516b;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.timeline {
+    border-left: 2px solid #dfb5c8;
+    padding-left: 28px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.timeline-item::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--rose);
+    position: absolute;
+    left: -35px;
+    top: 10px;
+}
+
+.timeline-item h3 {
+    font-size: 19px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+}
+
+.date {
+    color: var(--rose);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.scholarship {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #eadce2;
+}
+
+.scholarship span {
+    font-size: 28px;
+}
+
+.scholarship h3 {
+    font-size: 17px;
+    margin-top: 10px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill {
+    padding: 12px 22px;
+    background: white;
+    border: 1px solid #e9d3de;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.resume-box {
+    background: linear-gradient(135deg, #f6dfe9, #f7edf8);
+    padding: 50px 25px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.resume-box p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact .buttons {
+    justify-content: center;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #eadce2;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+
+    .project {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .project-content {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">SP.</div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">Technology · Creativity · Leadership</div>
+        <h1>Hello, I'm<br><span>Subegya Pandey.</span></h1>
+        <h3>Computer & Information Science Student</h3>
+        <p>
+            A curious learner, creative thinker, and student leader
+            passionate about combining technology and design to
+            create meaningful digital experiences.
+        </p>
+
+        <div class="buttons">
+            <a class="button" href="#projects">Explore My Work</a>
+            <a class="button outline" href="Subegya_Pandey_Updated_Resume.pdf" target="_blank" rel="noopener">View Resume ↗</a>
+        </div>
+    </div>
+</header>
+
+<section id="about">
+    <div class="container">
+        <div class="section-number">01 / Introduction</div>
+        <h2>A little about me.</h2>
+
+        <p class="about-text">
+            I am a Computer and Information Science student at the
+            University of Central Oklahoma, originally from Nepal.
+            I enjoy exploring the intersection of technology,
+            creativity, and human-centered design.
+            <br><br>
+            Beyond academics, I am actively involved in campus
+            leadership, student engagement, and cultural
+            organizations. I value continuous learning, meaningful
+            connections, and opportunities to make a positive
+            impact within my community.
+        </p>
+    </div>
+</section>
+
+<section class="soft-section" id="projects">
+    <div class="container">
+        <div class="section-number">02 / Selected Work</div>
+        <h2>Featured project.</h2>
+
+        <div class="project">
+            <div class="project-art">
+                <div class="pets">🐱🐶🐰</div>
+                <h3>Pocket Paws</h3>
+                <p>Adopt. Care. Create.</p>
+            </div>
+
+            <div class="project-content">
+                <div class="card-label">Visual Programming Final Project</div>
+
+                <h3>Pocket Paws</h3>
+
+                <p>
+                    A cozy virtual pet simulator featuring interactive
+                    pet care, customizable accessories, personalized
+                    rooms, mini games, achievements, and persistent
+                    game progress.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">C#</span>
+                    <span class="tag">.NET 10</span>
+                    <span class="tag">Windows Forms</span>
+                    <span class="tag">SQLite</span>
+                    <span class="tag">OOP</span>
+                </div>
+
+                <p>
+                    Developed with AI-assisted coding and troubleshooting,
+                    focusing on creative direction, interface design,
+                    feature planning, and application integration.
+                </p>
+
+                <div class="buttons">
+                    <a class="button" href="https://github.com/spandey2006/PocketPaws" target="_blank" rel="noopener">
+                        View GitHub Repository ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="education">
+    <div class="container">
+        <div class="section-number">03 / Academics</div>
+        <h2>Education.</h2>
+
+        <div class="card">
+            <div class="card-label">Undergraduate Studies</div>
+            <h3>University of Central Oklahoma</h3>
+            <p>Computer and Information Science</p>
+            <p>Edmond, Oklahoma, United States</p>
+            <div class="date">2025 – Present</div>
+        </div>
+    </div>
+</section>
+
+<section class="soft-section" id="experience">
+    <div class="container">
+        <div class="section-number">04 / Professional Journey</div>
+        <h2>Work experience.</h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="date">One year of experience</div>
+                <h3>Student Employee</h3>
+                <strong>Student Success Center — UCO</strong>
+                <p>
+                    Supported students through front desk services,
+                    campus resource guidance, administrative assistance,
+                    and daily office operations.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Student Counseling & Admissions</h3>
+                <strong>Uniglobe College — Nepal</strong>
+                <p>
+                    Assisted prospective students with admissions
+                    information and educational guidance.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Marketing Intern</h3>
+                <strong>Alfa Beta Institute — Nepal</strong>
+                <p>
+                    Gained experience in marketing, communication,
+                    and student outreach.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="leadership">
+    <div class="container">
+        <div class="section-number">05 / Beyond the Classroom</div>
+        <h2>Leadership & involvement.</h2>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-label">Campus Leadership</div>
+                <h3>Global Leadership Ambassador</h3>
+                <p>University of Central Oklahoma</p>
+                <p>Fall 2026 – Present</p>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Student Organization</div>
+                <h3>Vice President</h3>
+                <p>Nepali Student Association</p>
+                <p>Fall 2026 – Present</p>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Leadership Development</div>
+                <h3>President's Leadership Council</h3>
+                <p>University of Central Oklahoma</p>
+                <p>2025 – Present</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="soft-section" id="honors">
+    <div class="container">
+        <div class="section-number">06 / Recognition</div>
+        <h2>Honors & scholarships.</h2>
+
+        <div class="grid">
+            <div class="scholarship">
+                <span>✧</span>
+                <h3>UCO Foundation Scholarship</h3>
+                <p>University of Central Oklahoma</p>
+            </div>
+
+            <div class="scholarship">
+                <span>✧</span>
+                <h3>Global Leadership Ambassador Scholarship</h3>
+                <p>University of Central Oklahoma</p>
+            </div>
+
+            <div class="scholarship">
+                <span>✧</span>
+                <h3>President's Leadership Council Scholarship</h3>
+                <p>University of Central Oklahoma</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <div class="container">
+        <div class="section-number">07 / My Toolkit</div>
+        <h2>Skills & technologies.</h2>
+
+        <div class="skills">
+            <span class="skill">C#</span>
+            <span class="skill">C++</span>
+            <span class="skill">SQLite</span>
+            <span class="skill">Windows Forms</span>
+            <span class="skill">.NET</span>
+            <span class="skill">Visual Studio</span>
+            <span class="skill">VS Code</span>
+            <span class="skill">GitHub</span>
+            <span class="skill">UI Design</span>
+            <span class="skill">Microsoft Office</span>
+            <span class="skill">Communication</span>
+            <span class="skill">Leadership</span>
+            <span class="skill">Teamwork</span>
+            <span class="skill">Event Planning</span>
+            <span class="skill">English & Nepali</span>
+        </div>
+    </div>
+</section>
+
+<section id="resume">
+    <div class="container">
+        <div class="resume-box">
+            <div class="section-number">08 / Professional Resume</div>
+            <h2>My journey on paper.</h2>
+
+            <p>
+                Explore my education, professional experience,
+                technical skills, leadership, and achievements.
+            </p>
+
+            <a class="button" href="Subegya_Pandey_Updated_Resume.pdf" target="_blank" rel="noopener">
+                View Resume ↗
+            </a>
+
+            <a class="button outline" href="Subegya_Pandey_Updated_Resume.pdf" download>
+                Download PDF ↓
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <div class="container">
+        <div class="section-number">09 / Let's Connect</div>
+        <h2>Good things begin with a hello.</h2>
+
+        <p>
+            Open to learning opportunities, professional connections,
+            collaborations, and new experiences.
+        </p>
+
+        <div class="buttons">
+            <a class="button" href="mailto:subegyapandey06@gmail.com">Email Me</a>
+
+            <a class="button outline" href="https://www.linkedin.com/in/subegyapandey" target="_blank" rel="noopener">LinkedIn ↗</a>
+
+            <a class="button outline" href="https://github.com/spandey2006" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Subegya Pandey</p>
+    <p>Made with curiosity, creativity, and a little bit of pink. ♡</p>
+</footer>
+
+</body>
+</html>
